@@ -1,6 +1,6 @@
 # Enterprise Security Remediation Skill
 
-Turn security assessment findings into work items that operations, procurement, and business owners can act on. Use the skill for routine control improvements or to plan post-quantum cryptography (PQC) pilots, purchases, and verification.
+Review supplied evidence for enterprise security controls and post-quantum cryptography (PQC) readiness. Turn confirmed gaps into work items with owners, costs, rollback conditions and acceptance evidence. Route uncertain findings to the people who can verify them.
 
 ## Why post-quantum migration matters
 
@@ -15,13 +15,31 @@ Progress in quantum computing already gave organizations a reason to plan for PQ
 
 ## Quick start
 
-Add this directory to an agent that supports Agent Skills, or give a local model [SKILL.md](SKILL.md) and the [work item template](references/work-item.md) as context. The skill and template are written in Chinese. They are Markdown files and require no runtime dependencies. You can request the report in English.
+Add this directory to an agent that supports Agent Skills, or give a local model [SKILL.md](SKILL.md) and the relevant references as context. The Markdown workflow requires no installation beyond your agent or model.
 
 > Use enterprise-security-remediation to turn this sanitized finding into a work item. Identify the owner, priority, evidence still needed, and acceptance criteria. For any proposed change, include its pilot scope and rollback trigger. Show costs as quantity × unit price, and mark missing rates as pending. Write the report in English.
 >
 > Finding E-01: A recovery exercise for the core archive service took six hours against a four-hour target. The record contains no timings for individual recovery steps. Operations labor rates are unavailable.
 
 The work item should ask the recovery owner to measure each step before comparing process changes with additional resources. Acceptance requires a repeat exercise with the same scope that meets the four-hour target, with recorded timings and business sign-off. Labor cost remains pending. [See the full cryptography pilot example](references/work-item.md)
+
+## What's included
+
+- [Control and evidence matrix](references/controls.md) covering 14 areas, including identity, software supply chain, networking, SaaS, cryptography, incident response and recovery.
+- [PQC migration playbook](references/crypto-readiness.md) with inventory fields, vendor questions and pilot acceptance criteria.
+- [Cost and local model guide](references/costs-and-models.md) with a reproducible cash and labor comparison, and a [sample decision brief](examples/decision-brief.md).
+- [Primary-source research index](references/research.md) for policy, standards and evidence formats.
+
+### Optional command-line tools
+
+Run the following commands from the project directory with Python 3.10 or later. The first reads a CycloneDX 1.6 JSON file offline. Add `--kev FILE` to compare with a local CISA KEV snapshot. The second requires a running local Ollama service, installed `qwen3:8b` weights, and Python `jsonschema` 4.x.
+
+```text
+python scripts/review_bom.py examples/sample.cdx.json
+python scripts/review_control.py examples/control-case.json
+```
+
+Both examples use synthetic data. For an internal assessment, use approved exports and remove credentials, key material and personal identifiers before model review. Review the resulting evidence, costs and changes with the relevant owners.
 
 ## References
 

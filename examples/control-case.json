@@ -1,0 +1,14 @@
+{
+  "demonstration": true,
+  "finding_id": "F-01",
+  "asset_id": "SVC-01",
+  "control_id": "IAM-MFA",
+  "as_of": "2026-12-03",
+  "matrix_control": "Protect - Identity and privilege",
+  "target": "Determine whether the critical service requires MFA for all ordinary operators at its administration entry point.",
+  "evidence": {
+    "E-01": "SVC-01, December 2, 2026, identity directory enrollment export. Nine of ten operators have enrolled. Effective policy and authentication records were not supplied.",
+    "E-02": "SVC-01, December 1, 2026, identity standard section 3. The administration entry point must require MFA for all ten ordinary operators."
+  },
+  "cost_lines": {}
+}

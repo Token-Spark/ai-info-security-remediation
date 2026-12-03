@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Candidate Security Control Finding",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "finding_id",
+    "asset_id",
+    "control_id",
+    "as_of",
+    "status",
+    "evidence_ids",
+    "basis",
+    "action",
+    "acceptance"
+  ],
+  "properties": {
+    "finding_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "asset_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "control_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "as_of": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "met",
+        "gap",
+        "insufficient_evidence",
+        "not_applicable"
+      ]
+    },
+    "evidence_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "basis": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Observed facts, evidence references, and the scope of the decision."
+    },
+    "action": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Owner and the proposed remediation, evidence request, or maintenance action."
+    },
+    "acceptance": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Observable acceptance or evidence criteria."
+    },
+    "cost_line_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}
