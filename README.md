@@ -34,19 +34,21 @@ Add this directory to an agent that supports Agent Skills, or give a local model
 - [AI risk response guide](references/ai-risk-response.md) with the risk decomposition, five-level verdict rubric, six assessment dimensions, and the Phase 0–4 migration model with gates and timeline anchors.
 - [Control and evidence matrix](references/controls.md) covering 14 areas, including identity, software supply chain, networking, SaaS, cryptography, incident response and recovery.
 - [PQC migration playbook](references/crypto-readiness.md) with inventory fields, vendor questions and pilot acceptance criteria.
-- [Cost and local model guide](references/costs-and-models.md) with a reproducible cash and labor comparison, and a [sample decision brief](examples/decision-brief.md).
+- [Cost and model-review guide](references/costs-and-models.md) with a reproducible cash and labor comparison, the sensitive-versus-source-only review split, and a [sample decision brief](examples/decision-brief.md).
 - [Primary-source research index](references/research.md) for policy, standards and evidence formats.
 
 ### Optional command-line tools
 
-Run the following commands from the project directory with Python 3.10 or later. The first reads a CycloneDX 1.6 JSON file offline. Add `--kev FILE` to compare with a local CISA KEV snapshot. The second requires a running local Ollama service, installed `qwen3:8b` weights, and Python `jsonschema` 4.x.
+Run the following commands from the project directory with Python 3.10 or later. The first reads a CycloneDX 1.6 JSON file offline. Add `--kev FILE` to compare with a local CISA KEV snapshot.
+
+The second is the reference implementation for evidence that must stay inside the network. It calls a loopback Ollama service with an installed `qwen3:8b` model and needs Python `jsonschema` 4.x. Use it when the case contains internal sensitive information such as asset inventories, configuration exports, supplier terms or cost data. When the assessment only reviews how source code implements a control and carries no sensitive enterprise data, skip it: the agent's own model or a human reviewer is enough.
 
 ```text
 python scripts/review_bom.py examples/sample.cdx.json
 python scripts/review_control.py examples/control-case.json
 ```
 
-Both examples use synthetic data. For an internal assessment, use approved exports and remove credentials, key material and personal identifiers before model review. Review the resulting evidence, costs and changes with the relevant owners.
+Both examples use synthetic data. For an internal assessment, use approved exports and remove credentials, key material and personal identifiers. Keep inference local when the case contains internal sensitive information; otherwise any model you already trust is acceptable.
 
 ## References
 

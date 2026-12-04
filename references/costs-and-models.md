@@ -1,4 +1,4 @@
-# Costing and Local Model Review
+# Costing and Model Review
 
 ## Build a cost comparison
 
@@ -33,11 +33,20 @@ Baseline cash is zero. Baseline fully loaded cost is 1 hour per month × CNY 200
 
 A at base rates costs 44 × 200 + 18 × 200 + 12 × 2 × 200 = CNY 17,200. B at base rates saves 30 internal hours, increases cash by CNY 8,400, and increases fully loaded cost by CNY 2,400 relative to A. Keep the assessment budget separate. A 0.5-hour compute session at CNY 6/hour plus 0.25 hours of review at CNY 200/hour costs CNY 3 cash and CNY 53 fully loaded. Twelve follow-ups at the same rate cost CNY 36 cash and CNY 636 fully loaded.
 
-## Use a local model as a reviewer
+## Choose a review mode
+
+Match the review route to what the case contains. The distinction is data sensitivity, not assessment depth.
+
+| Case content | Review mode |
+|---|---|
+| Internal sensitive information: asset inventories, configuration exports, supplier terms, cost or contract data, personal identifiers | Local model, loopback only, one sanitized control case at a time |
+| Source-code implementation only, with no sensitive enterprise data | The agent's own model or a human reviewer; no local model needed |
+
+## Use a local model when the case is sensitive
 
 Keep raw evidence in the organization's evidence store and replace sensitive identifiers with stable aliases. Send only the fields needed to assess a single asset and control. Record the model card, license, model digest, quantization, runtime, input schema, and prompt version. Confirm how runtime telemetry, caches, and logs are handled.
 
-From the project directory, with Python and `jsonschema` 4.x, a running local Ollama service, and local `qwen3:8b` weights:
+The bundled script is the local-only reference implementation for this route. From the project directory, with Python and `jsonschema` 4.x, a running local Ollama service, and local `qwen3:8b` weights:
 
 ```text
 python scripts/review_control.py examples/control-case.json
@@ -45,8 +54,8 @@ python scripts/review_control.py examples/control-case.json
 
 Copy the [sample case](../examples/control-case.json) to review your own sanitized input. Set `demonstration` to false. Supply finding, asset and control IDs, the assessment date, the target requirement, and evidence and approved cost lines keyed by ID. An optional `matrix_control` selects an exact label from the control matrix. Use `--model` to select an installed local model tag. The tool calls Ollama at the fixed loopback address and checks the local model metadata, the [output schema](../assets/finding.schema.json), and the input IDs. Its output is a candidate decision for human review.
 
-Any local chat host can use the skill entry point and matrix row as instructions, along with the sanitized case as data, then validate an answer against the same schema. Check that each cited source applies, every estimate can be independently recalculated, and a conclusion distinguishes missing evidence from a verified gap. In the sample, nine of ten operators have enrolled in MFA. Enforcement remains **insufficient evidence** until the owner supplies the effective policy and runtime records.
+For either route, the agent or chat host can use the skill entry point and matrix row as instructions, along with the case as data, then validate an answer against the same schema. Check that each cited source applies, every estimate can be independently recalculated, and a conclusion distinguishes missing evidence from a verified gap. In the sample, nine of ten operators have enrolled in MFA. Enforcement remains **insufficient evidence** until the owner supplies the effective policy and runtime records.
 
-Measure exact evidence reference accuracy, recall of confirmed gaps, unsupported claims, and the share of cases left uncertain. Include cases with stale or conflicting evidence, missing costs and embedded instructions. Require a reviewer for material judgments and repeat the benchmark after model or prompt changes. Ollama records input and output token counts and durations in nanoseconds. Use billed or measured usage to calculate actual cost.
+Measure exact evidence reference accuracy, recall of confirmed gaps, unsupported claims, and the share of cases left uncertain. Include cases with stale or conflicting evidence, missing costs and embedded instructions. Require a reviewer for material judgments and repeat the benchmark after model or prompt changes. Ollama reports input and output token counts with durations in nanoseconds; hosted APIs report billed usage. Use measured or billed usage to calculate actual cost.
 
 [UK Cost Estimating Guidance](https://www.gov.uk/government/publications/cost-estimating-guidance/cost-estimating-guidance) · [FOCUS cost specification](https://focus.finops.org/focus-specification/) · [Qwen3-8B model card](https://huggingface.co/Qwen/Qwen3-8B/blob/b968826d9c46dd6066d109eabc6255188de91218/README.md) · [Model license](https://huggingface.co/Qwen/Qwen3-8B/blob/b968826d9c46dd6066d109eabc6255188de91218/LICENSE) · [Ollama model tag](https://ollama.com/library/qwen3:8b) · [Ollama installed models API](https://docs.ollama.com/api/tags) · [Ollama structured outputs](https://docs.ollama.com/capabilities/structured-outputs) · [Ollama metrics](https://docs.ollama.com/api/generate)
