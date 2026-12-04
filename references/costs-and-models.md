@@ -4,6 +4,8 @@
 
 Scope the baseline and each alternative to the same assets and acceptance criteria. Record quantity, unit, price, currency, tax treatment, source, quote date and validity. Leave unavailable prices pending, together with the known quantities and the person who can obtain a quote.
 
+Assign every cost line to a migration phase (0–4) and to one-time or recurring. Phase 0 covers inventory and assessment. Phase 1 covers pilots. Phase 2 covers hardware, trust-root and vendor upgrades. Phase 3 covers rollout and parallel operation. Phase 4 covers verification and retirement. Do not spread an unknown hardware replacement cost across phases without a dated assumption.
+
 - Separate one-time purchase, implementation, test, training and rollback preparation from recurring subscriptions, replacements, operations and periodic review.
 - Report external cash and fully loaded cost. Include internal labor and allocated resources in the latter. Count each cost once. For owned hardware, state the acquisition or allocation convention. For hosted compute, use the billing window and include separately billed storage or transfer when relevant.
 - First-year cost is the one-time amount plus recurring costs for the periods actually billed. Incremental cost is the difference from the equivalent baseline. Report ongoing annual costs separately. Use explicit quantities and rates for low, base and high scenarios.

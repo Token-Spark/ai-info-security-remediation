@@ -1,21 +1,76 @@
-# Sample Decision Brief - Identity and Archive Services
+# 决策简报样例：身份与归档服务
 
-All evidence and prices in this example are synthetic. Assessment date: December 3, 2026. Scope: Identity A and Archive B, four applicable control instances.
+本样例全部为合成证据与价格。评估截点：2026-12-03。范围：身份服务 A、归档服务 B，4 个适用控制实例。
 
-| ID | Decision and evidence | Owner and next acceptance step |
+**执行摘要**
+
+- **能否有效应对：无效。** 归档 B 的十年保密期与供应商迁移证据缺口叠加，无法证明在保护窗口内完成迁移。
+- **最大暴露：** 身份 A 无密码盘点；归档 B 无绑定版本、迁移周期与激活证据。
+- **下一步：** Phase 0 / G0，安全架构在 2027-01-15 前补齐 A/B 密码清单，并算出每条长期保密流的“窗口 vs 周期”。
+
+## 一、结论：能否有效应对 2026 年 12 月联合声明的风险
+
+**判定：无效（Not effective）。** 归档 B 要求十年保密，但供应商未给出绑定版本的迁移周期与激活证据；身份 A 尚无密码盘点。两个核心维度同时缺口，无法证明在保护窗口内完成迁移。
+
+| 维度 | 状态 | 证据与理由 |
 |---|---|---|
-| F-01 | **Gap.** A's effective policy allows SMS for all 20 ordinary privileged users. The enterprise baseline requires phishing-resistant MFA. E-01 identifies the scoped users. E-02 records the policy and a successful SMS authentication. | Identity lead pilots FIDO2 and verifies key enrollment, enforcement at each privileged entry, disabled weak fallback, and the separate emergency recovery process. |
-| F-02 | **Gap.** Archive B took six hours to restore against a four-hour RTO. Its recovery point was two hours against a 24-hour RPO. E-03 states the approved targets. E-04 is the signed exercise record. | Recovery lead measures the slowest stages before quoting changes. Repeat with the same scope and retain timings and business sign-off for both targets. |
-| Q-01 | **Insufficient evidence.** B's archives require ten-year confidentiality. E-05 contains the data classification and a supplier's general PQC readiness claim, with no binding versions or activation evidence. | Supplier manager obtains product versions, termination points, upgrade prerequisites, support dates and quotation. Architecture confirms applicability. |
+| D1 密码可见性 | 缺口 | E-05 仅覆盖归档 B 的供应商自述；身份 A 无 CBOM、证书链或配置导出。 |
+| D2 时限可行性 | 缺口 | 归档 B 保密期十年；无迁移排期，供应商也未给出支持日期，不能证明周期 ≤ 十年窗口。 |
+| D3 密码敏捷性 | 证据不足 | 未提供算法可配置、协议协商、混合模式或回退演练记录。 |
+| D4 迁移执行 | 缺口 | 无经批准的阶段计划、闸门、责任人与预算。 |
+| D5 供应链与采购 | 证据不足 | 仅有“已支持 PQC”的泛化声明，无版本、日期、激活条件与报价。 |
+| D6 验证与运营 | 缺口 | 无双栈监控、变更后验证或旧算法退役记录。 |
 
-Evidence coverage is 2/2 services. Decidable coverage is 3/4 control instances: two gaps and one met RPO in the observed exercise. One instance needs evidence. The sample BOM is a separate synthetic tool fixture.
+覆盖 R1（AI 加速密码分析）、R2（先收集后解密）、R3（PQC 置信度）、R5（治理与采购）；R4（长周期替换）部分适用，本次未盘点到固件与硬件信任根。
 
-| Budget item | Decision |
-|---|---|
-| F-01, in-house | Base first-year cash CNY 8,800. Total CNY 17,200, or CNY 14,800 above baseline. |
-| F-01, vendor-managed alternative | Base first-year cash CNY 17,200. Total CNY 19,600, or CNY 17,200 above baseline. Use only if scheduling, support or staffing justifies the added cost. |
-| F-02, recovery | Quote operator hours and, if relevant, temporary capacity after breaking down recovery time. |
-| Q-01, vendor evidence | Quote owner effort before deciding the upgrade scope, license or device cost. |
-| Assessment | Synthetic first review CNY 3 cash / CNY 53 fully loaded. Twelve later reviews CNY 36 cash / CNY 636 fully loaded. |
+声明评估当时为“不构成即时且广泛的威胁”，且未点名算法；本判定针对应对能力，不代表威胁已经兑现。
 
-The [cost guide](../references/costs-and-models.md) provides the rates and scenarios. The overall remediation total remains pending until the archive costs are known.
+置信度：低到中。D1、D2 有直接证据；D3、D5 属于未证明，不是已确认缺陷。
+
+改变结论的触发条件：供应商给出绑定版本与日期；归档 B 完成混合密钥交换试点；身份 A 完成密码盘点。任一触发后重评，不得因完成盘点直接改判为“有效”。
+
+## 二、分阶段迁移路线图
+
+**当前阶段：Phase 0（基线与治理），G0 未通过。**
+
+| 阶段 | 状态 | 闸门与下一动作 | 责任人 | 日期 |
+|---|---|---|---|---|
+| Phase 0 基线与治理 | 进行中 | G0：补齐 A/B 密码清单，算出每条长期保密流的“窗口 vs 周期” | 安全架构 | 2027-01-15 |
+| Phase 1 试点 | 未开始 | G1：归档 B 混合密钥建立试点，验证互操作、时延、包大小与回滚 | 平台团队 | 2027-Q2 |
+| Phase 2 高价值与长周期 | 未开始 | G2：长期保密流、固件签名与信任根迁移或补偿方案获批 | 基础设施 | 2027-Q4 |
+| Phase 3 规模化 | 未开始 | G3：按服务层推广，旧算法仅剩带日期的例外 | 各服务 owner | 2028 |
+| Phase 4 验证与持续敏捷 | 未开始 | G4：独立复验、旧依赖清除、年度重评 | 安全运营 | 2028 起每年 |
+
+排序依据：归档 B 的十年保密期优先于身份 A 的会话型数据；固件与硬件信任根需在 Phase 2 单列。外部锚点只作参考，企业截止日取“数据保密截止 − 迁移周期”与合同/监管要求中的更早者。
+
+## 三、已确认差距与工作项
+
+| ID | 阶段 | 判定与证据 | 责任人与验收 |
+|---|---|---|---|
+| F-01 | —（非密码项） | **缺口。** A 的有效策略允许 20 名普通特权用户使用 SMS；企业基线要求抗钓鱼 MFA。E-01 定位用户，E-02 记录策略与一次成功 SMS 认证。 | 身份负责人试点 FIDO2，验证密钥注册、各特权入口强制执行、弱回退关闭和独立应急恢复。 |
+| F-02 | —（非密码项） | **缺口。** B 恢复耗时 6 小时，目标 4 小时；恢复点 2 小时，目标 24 小时。E-03 为目标，E-04 为签署的演练记录。 | 恢复负责人先测各阶段耗时，再比较流程改造与增配资源；同范围复演并留存计时与业务签收。 |
+| Q-01 | Phase 0 → 2 | **证据不足。** B 归档要求十年保密。E-05 含数据分类与供应商泛化 PQC 声明，无绑定版本或激活证据。 | 供应商经理取得产品版本、终止点、升级前提、支持日期与报价；架构确认适用性后再排 Phase 2。 |
+
+证据覆盖为 2/2 个服务。可判定覆盖为 3/4 个控制实例：两个缺口，一个在本次演练中满足 RPO。一个实例待补证。样例 BOM 是独立的合成工具夹具。
+
+## 四、补证清单
+
+- Q-01：归档 B 的密码清单、供应商绑定版本、支持日期、激活条件、互操作测试证据和报价。补齐前，D2、D5 保持证据不足，结论不得上调。
+
+## 五、预算
+
+| 预算项 | 阶段 | 决策 |
+|---|---|---|
+| F-01，自建 | —（非密码项） | 基准首年现金 CNY 8,800；全成本 CNY 17,200，比基线高 CNY 14,800。 |
+| F-01，厂商托管替代 | —（非密码项） | 基准首年现金 CNY 17,200；全成本 CNY 19,600，比基线高 CNY 17,200。仅在排期、支持或人力确有需要时采用。 |
+| F-02，恢复 | —（非密码项） | 拆解恢复耗时后，再询价操作员工时和必要的临时容量。 |
+| Q-01，供应商证据 | Phase 0 | 先估算责任人取证工时，再决定升级范围、许可或设备费用。 |
+| 评估本身 | Phase 0 | 合成首次复核 CNY 3 现金 / CNY 53 全成本；后续十二次 CNY 36 现金 / CNY 636 全成本。 |
+
+费率与情景见[成本指南](../references/costs-and-models.md)。归档费用未知前，整改总额保持待定。
+
+## 六、复验与触发条件
+
+- **G0 复验：2027-01-15。** 使用同范围、同规则的新版清单和配置导出，对比上期证据编号；分别报告已关闭、仍存在、新增和范围变化。
+- **升级触发：** 供应商公告点名受影响算法或产品；出现新的 AI 密码分析结果；供应商错过承诺日期；试点时延或包大小超阈值。
+- **降级条件：** 只有验收证据满足 G0 且 D1、D2 转为满足，才可把结论从“无效”上调。完成盘点本身不构成降级理由。
