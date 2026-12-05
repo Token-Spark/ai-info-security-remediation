@@ -33,7 +33,7 @@ Add this directory to an agent that supports Agent Skills, or give a local model
 
 - [AI risk response guide](references/ai-risk-response.md) with the risk decomposition, five-level verdict rubric, six assessment dimensions, and the Phase 0–4 migration model with gates and timeline anchors.
 - [Control and evidence matrix](references/controls.md) covering 14 areas, including identity, software supply chain, networking, SaaS, cryptography, incident response and recovery.
-- [PQC migration playbook](references/crypto-readiness.md) with inventory fields, vendor questions and pilot acceptance criteria.
+- [PQC migration playbook](references/crypto-readiness.md) covering the four stages: asset discovery and four-factor risk scoring, hybrid TLS deployment and testing, the three application tracks, and staged rollout with a controlled downgrade policy.
 - [Cost and model-review guide](references/costs-and-models.md) with a reproducible cash and labor comparison, the sensitive-versus-source-only review split, and a [sample decision brief](examples/decision-brief.md).
 - [Primary-source research index](references/research.md) for policy, standards and evidence formats.
 

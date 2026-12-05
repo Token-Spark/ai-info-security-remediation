@@ -4,7 +4,7 @@
 
 Scope the baseline and each alternative to the same assets and acceptance criteria. Record quantity, unit, price, currency, tax treatment, source, quote date and validity. Leave unavailable prices pending, together with the known quantities and the person who can obtain a quote.
 
-Assign every cost line to a migration phase (0–4) and to one-time or recurring. Phase 0 covers inventory and assessment. Phase 1 covers pilots. Phase 2 covers hardware, trust-root and vendor upgrades. Phase 3 covers rollout and parallel operation. Phase 4 covers verification and retirement. Do not spread an unknown hardware replacement cost across phases without a dated assumption.
+Assign every cost line to a migration phase (0–4) and to one-time or recurring. Phase 0 covers asset discovery, CBOM and risk scoring. Phase 1 covers protocol and infrastructure work, including compatibility testing. Phase 2 covers the three application tracks: transport, identity and signatures, storage and key management. Phase 3 covers staged rollout and cutover. Phase 4 covers verification, retirement and recurring review. Do not spread an unknown hardware replacement cost across phases without a dated assumption.
 
 - Separate one-time purchase, implementation, test, training and rollback preparation from recurring subscriptions, replacements, operations and periodic review.
 - Report external cash and fully loaded cost. Include internal labor and allocated resources in the latter. Count each cost once. For owned hardware, state the acquisition or allocation convention. For hosted compute, use the billing window and include separately billed storage or transfer when relevant.
